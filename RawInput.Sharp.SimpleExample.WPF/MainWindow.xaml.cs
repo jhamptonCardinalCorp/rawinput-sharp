@@ -33,7 +33,16 @@ namespace RawInput.Sharp.SimpleExample.WPF
             HwndSource source = HwndSource.FromHwnd(hwnd);
             source.AddHook(Hook);
         }
-
+        private void LogEvent(string message)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                EventLog.Items.Add(message);
+                if (EventLog.Items.Count > 100)
+                    EventLog.Items.RemoveAt(0);
+                EventLog.ScrollIntoView(EventLog.Items[EventLog.Items.Count - 1]);
+            });
+        }
         private IntPtr Hook(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
             const int WM_INPUT = 0x00FF;
@@ -46,6 +55,11 @@ namespace RawInput.Sharp.SimpleExample.WPF
 
                 // You can identify the source device using Header.DeviceHandle or just Device.
                 var sourceDeviceHandle = data.Header.DeviceHandle;
+                var deviceName = data.Header.ToString();
+                var deviceName2 = data.Device.ProductName;
+                var deviceName3 = data.Device.ManufacturerName;
+                var deviceName4 = data.Device.SerialNumber;
+                var deviceName5 = data.Device.VendorId;
                 var sourceDevice = data.Device;
 
                 // The data will be an instance of either RawInputMouseData, RawInputKeyboardData, or RawInputHidData.
@@ -53,12 +67,15 @@ namespace RawInput.Sharp.SimpleExample.WPF
                 switch (data)
                 {
                     case RawInputMouseData mouse:
+                        LogEvent($"Mouse: {mouse.Mouse} from {sourceDevice}");
                         Debug.WriteLine(mouse.Mouse);
                         break;
                     case RawInputKeyboardData keyboard:
+                        LogEvent($"Keyboard: {keyboard.Keyboard} from {sourceDeviceHandle}:{deviceName}:{deviceName2}:{deviceName3}:{deviceName4}:{deviceName5}");
                         Debug.WriteLine(keyboard.Keyboard);
                         break;
                     case RawInputHidData hid:
+                        LogEvent($"HID: {hid.Hid} from {sourceDevice}");
                         Debug.WriteLine(hid.Hid);
                         break;
                 }

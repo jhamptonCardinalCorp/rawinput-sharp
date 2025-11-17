@@ -7,6 +7,13 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+        <ListBox x:Name="EventLog"
+             Margin="10"
+             FontFamily="Consolas"
+             FontSize="14"
+             Background="Black"
+             Foreground="Lime"
+             HorizontalContentAlignment="Left"
+             VerticalContentAlignment="Top"/>
     </Grid>
 </Window>

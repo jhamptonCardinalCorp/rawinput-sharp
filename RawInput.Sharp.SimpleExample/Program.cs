@@ -10,11 +10,21 @@ var devices = RawInputDevice.GetDevices();
 // Keyboards will be returned as a RawInputKeyboard.
 var keyboards = devices.OfType<RawInputKeyboard>();
 
-// List them up.
+//// List them up.
+//foreach (var device in keyboards)
+//    Console.WriteLine(
+//        $"{device.DeviceType} {device.VendorId:X4}:{device.ProductId:X4} {device.ProductName}, {device.ManufacturerName}");
 foreach (var device in keyboards)
-    Console.WriteLine(
-        $"{device.DeviceType} {device.VendorId:X4}:{device.ProductId:X4} {device.ProductName}, {device.ManufacturerName}");
-
+{
+    try
+    {
+        Console.WriteLine($"{device.DeviceType} {device.VendorId:X4}:{device.ProductId:X4} {device.ProductName}, {device.ManufacturerName}");
+    }
+    catch (InvalidOperationException ex)
+    {
+        Console.WriteLine($"Device {device.DeviceType} {device.VendorId:X4}:{device.ProductId:X4} threw: {ex.Message}");
+    }
+}
 // To begin catching inputs, first make a window that listens WM_INPUT.
 var window = new RawInputReceiverWindow();
 
